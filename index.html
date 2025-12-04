@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EconQuest</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">EconQuest</div>
+      <div class="hud">
+        <div class="score">Puntos: <span id="score">0</span></div>
+        <div class="progress">Fragmentos: <span id="fragments">0</span>/9</div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section id="screen-start" class="screen active">
+        <div class="hero">
+          <div class="hero-title">EconQuest</div>
+          <div class="hero-sub">Viaje por la Historia Económica</div>
+          <div class="hero-actions">
+            <button id="btn-start" class="btn primary">Iniciar</button>
+            <button id="btn-resume" class="btn">Continuar</button>
+            <button id="btn-credits" class="btn">Créditos</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-levels" class="screen">
+        <div class="section-title">Mapa de niveles</div>
+        <div id="levels-grid" class="grid levels"></div>
+      </section>
+
+      <section id="screen-play" class="screen">
+      <section class="guide">
+        <div class="avatar">🧙</div>
+        <div class="speech">
+          <div id="level-title" class="title"></div>
+          <div id="narrative" class="text"></div>
+          <div id="explanation" class="text muted"></div>
+          <div id="course-meta" class="text muted"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div id="step-container"></div>
+        <div class="actions">
+          <button id="validate" class="btn primary">Validar</button>
+          <button id="continue" class="btn">Continuar</button>
+        </div>
+        <div id="feedback" class="feedback"></div>
+        <div id="reward" class="reward"></div>
+      </section>
+      </section>
+
+      <section id="screen-results" class="screen">
+        <div class="section-title">Resultados</div>
+        <div class="card">
+          <div class="row"><div style="flex:1">Puntos del nivel</div><div id="level-points">0</div></div>
+          <div class="row"><div style="flex:1">Fragmento obtenido</div><div id="result-fragment"></div></div>
+        </div>
+        <div class="actions"><button id="btn-next-level" class="btn primary">Siguiente nivel</button></div>
+      </section>
+
+      <section id="screen-final" class="screen">
+        <div class="hero">
+          <div class="hero-title">Atlas Económico completado</div>
+          <div class="medal">🏅</div>
+          <div class="hero-actions"><button id="btn-restart" class="btn">Reiniciar</button></div>
+        </div>
+        <div class="card">
+          <div class="row"><div style="flex:1">Puntos obtenidos / ideales</div><div id="summary-points">0 / 0</div></div>
+          <div class="row"><div style="flex:1">Porcentaje</div><div id="summary-percent">0%</div></div>
+          <div class="label">Temas a trabajar</div>
+          <div id="summary-topics" class="list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>Academia del Tiempo Económico</div>
+      <div id="certificate" class="certificate"></div>
+    </footer>
+  </div>
+
+  <div id="credits-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-title">Créditos</div>
+      <div class="modal-body">Maestro Cronos, Aprendiz del Atlas, diseño y contenidos.</div>
+      <div class="actions"><button id="btn-close-credits" class="btn">Cerrar</button></div>
+    </div>
+  </div>
+  <script src="script.js?v=3"></script>
+  <script>
+    window.addEventListener('error', function(e){
+      var fb=document.getElementById('feedback');
+      if(fb){fb.textContent='Error: '+e.message+' ['+(e.filename||'')+':'+(e.lineno||'?')+']';}
+    });
+  </script>
+</body>
+</html>
